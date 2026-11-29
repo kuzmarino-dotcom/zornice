@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Zornice 2026 · Župa Svetog Križa Siget</title>
+<meta name="theme-color" content="#0a1024">
+<meta name="robots" content="noindex">
+<style>
+:root{
+--nebo1:#060a1a; --nebo2:#0d1736; --nebo3:#1b2a55;
+--zlato:#f4d27a; --zlato2:#ffe9b0; --tekst:#eef1fb; --blijedo:#aeb8d6;
+--kartica:rgba(255,255,255,.07); --rub:rgba(255,255,255,.14);
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--nebo1);color:var(--tekst);
+font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-text-size-adjust:100%}
+body{min-height:100vh}
+.omot{max-width:560px;margin:0 auto;padding-bottom:40px}
+header{text-align:center;padding:22px 16px 4px;
+background:linear-gradient(var(--nebo1),transparent)}
+.zupa{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--blijedo)}
+h1{font-family:Georgia,"Times New Roman",serif;font-weight:normal;font-size:32px;margin:6px 0 2px;color:var(--zlato2)}
+.podnaslov{font-family:Georgia,serif;font-style:italic;color:var(--blijedo);font-size:16px}
+.nebo{display:block;width:100%;height:auto}
+.brojac{text-align:center;margin:-6px 0 14px;font-size:17px;color:var(--zlato2)}
+.brojac b{font-size:22px}
+section{margin:0 14px 16px}
+.kartica{background:var(--kartica);border:1px solid var(--rub);border-radius:18px;padding:18px 18px 20px}
+.kartica.dana{background:linear-gradient(160deg,rgba(244,210,122,.16),rgba(255,255,255,.05));border-color:rgba(244,210,122,.45)}
+.oznaka{font-size:13px;color:var(--blijedo);letter-spacing:.04em}
+.oznaka .svetac{color:var(--zlato)}
+h2{font-family:Georgia,serif;font-weight:normal;font-size:24px;margin:6px 0 8px;color:#fff}
+.opis{font-size:17px;line-height:1.5;margin:0 0 16px}
+button{font:inherit;cursor:pointer;border:0}
+.gumb{display:block;width:100%;padding:15px;border-radius:14px;background:var(--zlato);color:#1b1404;font-size:18px;font-weight:600;
+box-shadow:0 6px 20px rgba(244,210,122,.25)}
+.gumb:active{transform:scale(.98)}
+.gotovo{text-align:center;color:var(--zlato2);font-size:16px;padding:10px 0 0}
+.upute h2{font-size:20px}
+.upute p,.upute li{font-size:16px;line-height:1.5;color:#dfe4f4}
+.upute ol{padding-left:20px;margin:8px 0}
+.put{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:10px}
+.dan{border-radius:10px;padding:6px 2px;text-align:center;font-size:12px;color:var(--blijedo);background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07)}
+.dan .z{display:block;font-size:17px;line-height:1.2;color:#3b4670}
+.dan.da{color:var(--zlato2);border-color:rgba(244,210,122,.35)}
+.dan.da .z{color:var(--zlato)}
+.dan.ceka .z{color:#8fa0d8}
+.tjedan{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--blijedo);margin:14px 0 0}
+.cestitka{text-align:center;background:linear-gradient(170deg,rgba(244,210,122,.22),rgba(255,255,255,.05));border-color:rgba(244,210,122,.55)}
+.cestitka h2{font-size:28px;color:var(--zlato2)}
+.cestitka p{font-size:17px;line-height:1.55;margin:10px 0}
+.cestitka .potpis{font-family:Georgia,serif;font-style:italic;color:var(--zlato2)}
+.mali{font-size:13px;color:var(--blijedo);line-height:1.5;text-align:center;margin:18px 20px 0}
+.tekstgumb{background:none;color:var(--zlato);text-decoration:underline;font-size:15px;padding:8px}
+.skriveno{display:none!important}
+/* zvjezdice */
+.tw{animation:treperi 3.5s ease-in-out infinite}
+@keyframes treperi{0%,100%{opacity:1}50%{opacity:.65}}
+.nova{animation:pojava 1.6s ease-out both}
+@keyframes pojava{0%{opacity:0;transform:scale(.2)}60%{opacity:1;transform:scale(1.8)}100%{transform:scale(1)}}
+.zv{transform-box:fill-box;transform-origin:center}
+/* pregled */
+.pregled{position:fixed;left:0;right:0;bottom:0;background:#2a1b00;border-top:2px solid var(--zlato);padding:8px;display:flex;flex-wrap:wrap;gap:6px;justify-content:center;z-index:9;font-size:13px}
+.pregled button{background:var(--zlato);color:#1b1404;border-radius:8px;padding:7px 10px;font-size:13px}
+.pregled span{width:100%;text-align:center;color:var(--zlato2)}
+</style>
+</head>
+<body>
+<div class="omot">
+<header>
+<div class="zupa">Župa Svetog Križa · Siget</div>
+<h1>Zornice 2026.</h1>
+<div class="podnaslov">Zvjezdica po zvjezdica do Betlehema</div>
+</header>
+<svg class="nebo" id="nebo" viewBox="0 0 400 320" aria-label="Moje adventsko nebo">
+<defs>
+<linearGradient id="gNebo" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#060a1a"/>
+<stop offset=".6" stop-color="#0f1b3d"/>
+<stop offset="1" stop-color="#22325f"/>
+</linearGradient>
+<radialGradient id="gSjaj">
+<stop offset="0" stop-color="#fff6d6" stop-opacity=".9"/>
+<stop offset=".35" stop-color="#f4d27a" stop-opacity=".35"/>
+<stop offset="1" stop-color="#f4d27a" stop-opacity="0"/>
+</radialGradient>
+<radialGradient id="gStalica" cx=".5" cy=".75" r=".75">
+<stop offset="0" stop-color="#ffe7a8"/>
+<stop offset=".55" stop-color="#e9a94a"/>
+<stop offset="1" stop-color="#7a4a17"/>
+</radialGradient>
+<radialGradient id="gDijete">
+<stop offset="0" stop-color="#fffbe9"/>
+<stop offset=".5" stop-color="#fff0bf" stop-opacity=".8"/>
+<stop offset="1" stop-color="#ffe7a8" stop-opacity="0"/>
+</radialGradient>
+<filter id="fMeko" x="-50%" y="-10%" width="200%" height="120%"><feGaussianBlur stdDeviation="3"/></filter>
+<linearGradient id="gSnop" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#fff3c4" stop-opacity=".35"/>
+<stop offset="1" stop-color="#fff3c4" stop-opacity=".08"/>
+</linearGradient>
+<linearGradient id="gRep" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#fff6d6" stop-opacity="0"/>
+<stop offset="1" stop-color="#fff6d6" stop-opacity=".95"/>
+</linearGradient>
+<path id="iskra" d="M0,-6 C.8,-1.4 1.4,-.8 6,0 C1.4,.8 .8,1.4 0,6 C-.8,1.4 -1.4,.8 -6,0 C-1.4,-.8 -.8,-1.4 0,-6Z"/>
+</defs>
+<rect width="400" height="320" fill="url(#gNebo)"/>
+<g id="sitne"></g>
+<g id="zvijezde"></g>
+<g id="repatica" class="skriveno"></g>
+<g transform="translate(0,-150)">
+<!-- brda -->
+<path d="M0,372 C70,350 130,360 190,378 C250,360 320,342 400,360 L400,470 L0,470Z" fill="#0b1330"/>
+<!-- štalica -->
+<g id="stalica" transform="translate(200,426) scale(1.32) translate(-200,-426)">
+<polygon id="snop" class="skriveno" points="198.5,294 201.5,294 238,426 162,426" fill="url(#gSnop)" filter="url(#fMeko)" opacity="0"/>
+<rect x="150" y="350" width="100" height="76" fill="#0a0f22"/>
+<g id="likovi" class="skriveno" opacity="0">
+<rect x="150" y="350" width="100" height="76" fill="url(#gStalica)"/>
+<circle cx="200" cy="404" r="30" fill="url(#gDijete)"/>
+<!-- slama -->
+<path d="M150,426 C165,420 185,423 200,421 C215,423 235,419 250,426Z" fill="#c98a3a" opacity=".55"/>
+<!-- Marija, klečeći, u molitvi -->
+<path d="M171,372 C177.5,372 181,377 181,383 C181,387 179.5,389.5 178,391 L184.5,397.5 C186.5,399.5 185.5,402.5 182.5,402.5 L180,402.5 C183.5,408 186.5,415 187.5,425 L157.5,425 C157,414 159.5,400 161.5,392 C161.5,382 164.5,372 171,372Z" fill="#2b1a0b"/>
+<!-- Josip sa štapom -->
+<path d="M230.5,361 C234,361 236,364 236,367.5 C236,371 233.5,373.5 230.5,373.5 C227.5,373.5 225,371 225,367.5 C225,364 227.5,361 230.5,361Z" fill="#2b1a0b"/>
+<path d="M223,376 C227,373.5 234,373.5 237.5,376.5 C240.5,381 240.5,393 241.5,401 L243.5,425 L215.5,425 C217.5,410 218.5,392 219.5,384 C219.5,380 220.5,377.5 223,376Z" fill="#2b1a0b"/>
+<path d="M236,385 L246,388.5 L245,392.5 L235,390Z" fill="#2b1a0b"/>
+<path d="M246.5,425 L246.5,360 C246.5,356 250.5,355 251.5,358.5" fill="none" stroke="#2b1a0b" stroke-width="2.2" stroke-linecap="round"/>
+<!-- jaslice s Djetetom -->
+<path d="M187,405 L213,405 L210,413 L190,413Z" fill="#3a2410"/>
+<path d="M190,413 L184,425 M210,413 L216,425" stroke="#3a2410" stroke-width="2" stroke-linecap="round"/>
+<path d="M188,405 C192,401 208,401 212,405Z" fill="#e2b25e"/>
+<circle cx="194" cy="400.5" r="5.5" fill="none" stroke="#fff3c4" stroke-width=".8" opacity=".9"/>
+<ellipse cx="200" cy="402" rx="8" ry="3.4" fill="#fffbec"/>
+<circle cx="194" cy="400.6" r="2.7" fill="#fffbec"/>
+</g>
+<!-- krov i stupovi -->
+<path d="M130,355 L200,312 L270,355 L262,361 L200,323 L138,361Z" fill="#05081a"/>
+<rect x="146" y="355" width="6" height="71" fill="#05081a"/>
+<rect x="248" y="355" width="6" height="71" fill="#05081a"/>
+</g>
+<!-- prednje tlo -->
+<path d="M0,428 C90,414 150,426 200,425 C260,424 320,408 400,418 L400,470 L0,470Z" fill="#050817"/>
+</g>
+</svg>
+<div class="brojac" id="brojac"></div>
+<div id="sadrzaj"></div>
+<section>
+<div class="kartica">
+<div class="oznaka">Moj put do Božića</div>
+<div id="put"></div>
+</div>
+</section>
+<section class="kartica upute" id="upute">
+<h2>Kako to ide?</h2>
+<ol>
+<li>Na svakoj zornici skeniraj mobitelom <b>QR kod</b> na ekranu na ulazu u crkvu.</li>
+<li>Dobit ćeš <b>zadatak dana</b>. Izvrši ga tijekom dana.</li>
+<li>Kad ga izvršiš, ponovno otvori ovu stranicu i klikni <b>„Izvršeno”</b>. Na tvom nebu zasjat će nova zvjezdica.</li>
+<li>Na Badnjak nas sve čeka posebno iznenađenje.</li>
+</ol>
+<p><b>Savjet:</b> spremi ovu stranicu na početni zaslon mobitela (u izborniku preglednika: „Dodaj na početni zaslon”), pa ćeš joj se lako vratiti.</p>
+</section>
+<p class="mali">Zvjezdice se čuvaju samo na tvom mobitelu. Ne skupljamo nikakve osobne podatke.<br>Župa Svetog Križa, Siget i Trnsko · Zagreb</p>
+</div>
+<script>
+(function(){
+"use strict";
+// ---------- ZADACI (odobrio župnik) ----------
+var TJEDNI = ["1. tjedan: Bdijte","2. tjedan: Obratite se","3. tjedan: Radujte se","4. tjedan: Iščekujte"];
+var DANI = [
+["2026-11-30","MGR3NR",0,"Ponedjeljak, 30. 11.","sv. Andrija","Moli za nekoga","Andrija je doveo brata Petra Isusu. Pomoli se danas za jednu osobu koju bi volio vidjeti na misi."],
+["2026-12-01","P5H4XD",0,"Utorak, 1. 12.","","Svijeća u domu","Upali svijeću na adventskom vijencu ili na stolu i izmoli Oče naš, sam ili s ukućanima."],
+["2026-12-02","X98KQG",0,"Srijeda, 2. 12.","","10 minuta tišine","Ugasi mobitel i televizor i provedi 10 minuta u tišini s Bogom."],
+["2026-12-03","8XF8U4",0,"Četvrtak, 3. 12.","sv. Franjo Ksaverski","Moli za druge","Pomoli se za nekoga tko ne poznaje Boga ili se od njega udaljio."],
+["2026-12-04","VCJELT",0,"Petak, 4. 12.","sv. Barbara","Moli za one koji rade teške poslove","Sv. Barbara je zaštitnica rudara, vatrogasaca i svih koji rade opasne poslove. Pomoli se za njih i za one koji rade dok mi slavimo."],
+["2026-12-05","8AHNUZ",0,"Subota, 5. 12.","uoči sv. Nikole","Tajno dobro djelo","Kao sv. Nikola, učini nekome dobro djelo tako da ne zna da si to bio ti."],
+["2026-12-07","X8GB38",1,"Ponedjeljak, 7. 12.","","Riječ za danas","Pročitaj Evanđelje dana (može i na mobitelu) i zapamti jednu rečenicu."],
+["2026-12-08","M8DBRV",1,"Utorak, 8. 12.","Bezgrešno začeće BDM","S Marijom","Izmoli jednu desetinu krunice."],
+["2026-12-09","GCKSAV",1,"Srijeda, 9. 12.","","Molitva prije jela","Pomoli se danas prije svakog obroka, sam ili s ukućanima."],
+["2026-12-10","A8NYNY",1,"Četvrtak, 10. 12.","","Pomiri se","Javi se nekome s kim si u svađi ili s kim ne razgovaraš."],
+["2026-12-11","27PK2E",1,"Petak, 11. 12.","","Mali post","Odreci se danas nečega što voliš (slatkiša, kave, društvenih mreža) i prinesi to Bogu za nekoga."],
+["2026-12-12","J8KU4B",1,"Subota, 12. 12.","","Priprema za ispovijed","Napravi dobar ispit savjesti i pripremi se za božićnu ispovijed. Ako si se već ispovjedio, pomoli se za one koji se još spremaju i za svećenike koji ispovijedaju."],
+["2026-12-14","7F8K3B",2,"Ponedjeljak, 14. 12.","","Nazovi samoga","Nazovi baku, djeda, rođaka ili starijeg susjeda koji je sam."],
+["2026-12-15","MSMBKX",2,"Utorak, 15. 12.","","Dobar susjed","Pozdravi susjede i ponudi pomoć nekome starijem, na primjer da mu doneseš vrećice."],
+["2026-12-16","KUWCT2",2,"Srijeda, 16. 12.","","Dan bez gunđanja","Cijeli dan se ne žali i ne ogovaraj. Govori samo dobre riječi."],
+["2026-12-17","MEVVM5",2,"Četvrtak, 17. 12.","","Moli za svoju župu","Pomoli se za župu Svetog Križa, njezine svećenike i sve koji u njoj služe."],
+["2026-12-18","F45BRJ",2,"Petak, 18. 12.","","Hvala ti","Pošalji poruku zahvale nekome tko ti je ove godine pomogao."],
+["2026-12-19","VYKZP8",2,"Subota, 19. 12.","","Pomozi bez pitanja","Pomozi nekome doma ili u susjedstvu a da te nitko ne mora zamoliti."],
+["2026-12-21","R9RDZ4",3,"Ponedjeljak, 21. 12.","","Anđeo Gospodnji","Izmoli Anđeo Gospodnji u podne ili kad se sjetiš."],
+["2026-12-22","K76CNP",3,"Utorak, 22. 12.","","Marijina zahvala","Pročitaj Magnificat (Lk 1,46-55) i zapiši tri stvari na kojima si zahvalan u ovoj godini."],
+["2026-12-23","497GWY",3,"Srijeda, 23. 12.","","Prazno mjesto za stolom","Pomoli se za pokojne kojih ovaj Božić neće biti za stolom i za one koji će blagdan provesti sami ili u bolnici."],
+["2026-12-24","U2LE35",3,"Četvrtak, 24. 12. — Badnjak","Badnjak","Pred jaslicama","Kao sv. Franjo u Grecciu, okupite se prije badnje večere pred jaslicama ili pred raspelom i zajedno se pomolite."]
+];
+var N = DANI.length;
+var BOZIC = "2026-12-25";
+// mjesta zvjezdica na nebu (x,y)
+var MJESTA = [[70,82],[176,22],[310,26],[28,128],[214,60],[350,100],[120,155],[240,30],[42,40],[280,78],[150,100],[372,160],[60,170],[318,140],[110,28],[258,108],[140,66],[306,160],[370,48],[100,118],[30,200],[350,192]];
+var params = new URLSearchParams(location.search);
+var PREGLED = params.has("pregled");
+var KLJUC = PREGLED ? "zornice2026_pregled" : "zornice2026";
+var SVG = "http://www.w3.org/2000/svg";
+function ucitaj(){
+try{ var s = JSON.parse(localStorage.getItem(KLJUC)); if(s && s.p && s.i) return s; }catch(e){}
+return {p:{}, i:{}, fin:false}; // p = primljeni zadaci, i = izvršeni
+}
+function spremi(){ try{ localStorage.setItem(KLJUC, JSON.stringify(st)); }catch(e){} }
+var st = ucitaj();
+var lazniDan = null; // samo za pregled
+function danas(){
+if(lazniDan) return lazniDan;
+var d = new Date();
+return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+}
+function brojIzvrsenih(){ return Object.keys(st.i).length; }
+// ---------- QR kod ----------
+var novoPrimljen = null, upozorenje = "";
+var kod = (params.get("d")||"").toUpperCase().trim();
+if(kod){
+var idx = -1;
+for(var k=0;k<N;k++){ if(DANI[k][1]===kod){ idx=k; break; } }
+if(idx<0){ upozorenje = "Ovaj kod nije prepoznat. Pokušaj ponovno skenirati QR kod na ulazu u crkvu."; }
+else if(!PREGLED && danas() < DANI[idx][0]){ upozorenje = "Ovaj zadatak još nije počeo. Vidimo se na zornici!"; }
+else { if(!st.p[idx]) { st.p[idx]=Date.now(); spremi(); } novoPrimljen = idx; }
+if(!PREGLED && history.replaceState){ history.replaceState(null,"",location.pathname); }
+}
+// ---------- crtanje neba ----------
+(function sitne(){
+var g = document.getElementById("sitne"), s = 7;
+function r(){ s = (s*9301+49297)%233280; return s/233280; }
+for(var k=0;k<90;k++){
+var c = document.createElementNS(SVG,"circle");
+c.setAttribute("cx",(r()*400).toFixed(1)); c.setAttribute("cy",(r()*205).toFixed(1));
+c.setAttribute("r",(r()*.7+.3).toFixed(2)); c.setAttribute("fill","#cfd8ff");
+c.setAttribute("opacity",(r()*.25+.08).toFixed(2)); g.appendChild(c);
+}
+})();
+function nacrtajZvijezde(novaIdx){
+var g = document.getElementById("zvijezde"); g.innerHTML = "";
+for(var k=0;k<N;k++){
+var x = MJESTA[k][0], y = MJESTA[k][1];
+if(st.i[k]){
+var grp = document.createElementNS(SVG,"g");
+grp.setAttribute("transform","translate("+x+","+y+")");
+var inner = document.createElementNS(SVG,"g");
+inner.setAttribute("class","zv "+(k===novaIdx?"nova":""));
+var sj = document.createElementNS(SVG,"circle");
+sj.setAttribute("r","13"); sj.setAttribute("fill","url(#gSjaj)");
+var u = document.createElementNS(SVG,"use");
+u.setAttribute("href","#iskra"); u.setAttribute("fill","#fff4cf");
+u.setAttribute("class","tw"); u.style.animationDelay = (k*0.37%3.5)+"s";
+inner.appendChild(sj); inner.appendChild(u); grp.appendChild(inner); g.appendChild(grp);
+} else {
+var c = document.createElementNS(SVG,"circle");
+c.setAttribute("cx",x); c.setAttribute("cy",y); c.setAttribute("r","2.2");
+c.setAttribute("fill","none"); c.setAttribute("stroke","#5a6aa3"); c.setAttribute("stroke-width",".8");
+c.setAttribute("stroke-dasharray","1.2 1.4"); c.setAttribute("opacity",".55");
+g.appendChild(c);
+}
+}
+}
+// ---------- Badnjak: repatica i jaslice ----------
+function zavrsnoStanje(){ return st.fin || danas() >= BOZIC; }
+function postaviRepaticu(x,y,rep){
+var g = document.getElementById("repatica");
+g.innerHTML =
+'<path d="M'+(x-rep*0.9)+','+(y-rep*0.75)+' L'+(x-3)+','+(y-4)+' L'+(x+3)+','+(y+2)+'Z" fill="url(#gRep)" opacity=".85"/>'+
+'<circle cx="'+x+'" cy="'+y+'" r="26" fill="url(#gSjaj)"/>'+
+'<use href="#iskra" transform="translate('+x+','+y+') scale(1.9)" fill="#fffaf0"/>'+
+'<use href="#iskra" transform="translate('+x+','+y+') rotate(45) scale(1.1)" fill="#fffaf0"/>';
+g.classList.remove("skriveno");
+}
+function prikaziJaslice(odmah){
+var l = document.getElementById("likovi"), sn = document.getElementById("snop");
+l.classList.remove("skriveno"); sn.classList.remove("skriveno");
+if(odmah){ l.setAttribute("opacity","1"); sn.setAttribute("opacity","1"); return; }
+var t0 = null;
+function korak(t){ if(!t0) t0=t; var p=Math.min(1,(t-t0)/2200); l.setAttribute("opacity",p.toFixed(3)); sn.setAttribute("opacity",p.toFixed(3)); if(p<1) requestAnimationFrame(korak); }
+requestAnimationFrame(korak);
+}
+function pokreniRepaticu(gotovo){
+var x0=-40,y0=-30, x1=200,y1=100, t0=null, trajanje=3600;
+document.getElementById("likovi").classList.add("skriveno"); document.getElementById("snop").classList.add("skriveno");
+function korak(t){
+if(!t0) t0=t;
+var p=Math.min(1,(t-t0)/trajanje), e=1-Math.pow(1-p,3);
+var cx=x0+(x1-x0)*e, cy=y0+(y1-y0)*e - Math.sin(e*Math.PI)*40;
+postaviRepaticu(cx,cy, 90*(1-e)+30);
+if(p<1) requestAnimationFrame(korak);
+else { prikaziJaslice(false); if(gotovo) setTimeout(gotovo,1200); }
+}
+requestAnimationFrame(korak);
+}
+// ---------- sadržaj ----------
+function el(html){ var d=document.createElement("div"); d.innerHTML=html; return d.firstElementChild; }
+function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];}); }
+function kartica(k, istaknuta){
+var d = DANI[k];
+var svetac = d[4] && d[4]!=="Badnjak" ? ' · <span class="svetac">'+esc(d[4])+'</span>' : "";
+var html = '<section><div class="kartica '+(istaknuta?"dana":"")+'">'+
+'<div class="oznaka">'+esc(d[3])+svetac+'</div>'+
+'<h2>'+esc(d[5])+'</h2><p class="opis">'+esc(d[6])+'</p>'+
+(st.i[k] ? '<div class="gotovo">★ Izvršeno. Zvjezdica sja na tvom nebu.</div>'
+: '<button class="gumb" data-dan="'+k+'">Izvršeno ✓</button>')+
+'</div></section>';
+return el(html);
+}
+function cestitka(){
+var n = brojIzvrsenih();
+return el('<section><div class="kartica cestitka">'+
+'<div class="oznaka">Badnjak 2026.</div>'+
+'<h2>Stigli smo do Božića!</h2>'+
+'<p>Zvijezda je zastala nad štalicom, a u jaslama leži Dijete. Bog je postao jedan od nas.</p>'+
+'<p>Tvoje nebo ove godine ima <b>'+n+'</b> '+(n%10===1&&n%100!==11?"zvjezdicu":(n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?"zvjezdice":"zvjezdica"))+'. Neka svjetlo Betlehema obasja tvoj dom i sve koje voliš.</p>'+
+'<p><b>Sretan i blagoslovljen Božić!</b></p>'+
+'<p class="potpis">u ime svih nas koji živimo na Sigetu</p>'+
+'<button class="tekstgumb" id="ponovi">Ponovno pogledaj repaticu</button>'+
+'</div></section>');
+}
+function prikazi(novaZv){
+nacrtajZvijezde(novaZv);
+var n = brojIzvrsenih();
+document.getElementById("brojac").innerHTML = "★ <b>"+n+"</b> od "+N+" zvjezdica";
+var s = document.getElementById("sadrzaj"); s.innerHTML = "";
+if(upozorenje) s.appendChild(el('<section><div class="kartica"><p class="opis" style="margin:0">'+esc(upozorenje)+'</p></div></section>'));
+if(zavrsnoStanje()) s.appendChild(cestitka());
+// istaknuti zadatak (upravo skeniran ili najnoviji neizvršeni)
+var redom = Object.keys(st.p).map(Number).sort(function(a,b){return b-a;});
+var prikazani = {};
+if(novoPrimljen!==null){ s.appendChild(kartica(novoPrimljen,true)); prikazani[novoPrimljen]=1; }
+redom.forEach(function(k){ if(!st.i[k] && !prikazani[k]){ s.appendChild(kartica(k, novoPrimljen===null && !Object.keys(prikazani).length)); prikazani[k]=1; } });
+// moj put
+var put = document.getElementById("put"), html = "", t = -1;
+for(var k=0;k<N;k++){
+if(DANI[k][2]!==t){ if(t>=0) html+='</div>'; t=DANI[k][2]; html+='<div class="tjedan">'+TJEDNI[t]+'</div><div class="put">'; }
+var cls = st.i[k] ? "da" : (st.p[k] ? "ceka" : "");
+var znak = st.i[k] ? "★" : (st.p[k] ? "☆" : "·");
+var datum = DANI[k][0].slice(8,10).replace(/^0/,"")+"."+DANI[k][0].slice(5,7).replace(/^0/,"")+".";
+html += '<div class="dan '+cls+'"><span class="z">'+znak+'</span>'+datum+'</div>';
+}
+put.innerHTML = html+'</div>';
+document.getElementById("upute").classList.toggle("skriveno", n>=3 && !upozorenje);
+if(zavrsnoStanje()){
+if(document.getElementById("repatica").classList.contains("skriveno")) { postaviRepaticu(200,100,30); prikaziJaslice(true); }
+var pon = document.getElementById("ponovi");
+if(pon) pon.onclick = function(){ window.scrollTo({top:0,behavior:"smooth"}); pokreniRepaticu(); };
+}
+}
+document.addEventListener("click", function(e){
+var b = e.target.closest("button[data-dan]");
+if(!b) return;
+var k = Number(b.getAttribute("data-dan"));
+st.i[k] = Date.now(); if(!st.p[k]) st.p[k]=st.i[k];
+var badnjak = (k===N-1) && !st.fin;
+if(badnjak) st.fin = true;
+spremi();
+window.scrollTo({top:0,behavior:"smooth"});
+if(badnjak){
+document.getElementById("repatica").classList.add("skriveno");
+nacrtajZvijezde(k);
+setTimeout(function(){ pokreniRepaticu(function(){ prikazi(null); var c=document.querySelector(".cestitka"); if(c) c.scrollIntoView({behavior:"smooth",block:"center"}); }); }, 900);
+} else {
+prikazi(k);
+}
+});
+// ---------- način pregleda (samo za župnika) ----------
+if(PREGLED){
+var p = el('<div class="pregled"><span>Način pregleda (samo za probu)</span>'+
+'<button id="pZad">Skeniraj sljedeći dan</button><button id="pZv">+ zvjezdica</button>'+
+'<button id="pSve">Sve do Badnjaka</button><button id="pBoz">Božić (bez Badnjaka)</button><button id="pBr">Obriši sve</button></div>');
+document.body.appendChild(p); document.body.style.paddingBottom="110px";
+function sljedeci(){ for(var k=0;k<N;k++){ if(!st.p[k]) return k; } return -1; }
+document.getElementById("pZad").onclick=function(){ var k=sljedeci(); if(k<0)return; st.p[k]=Date.now(); spremi(); novoPrimljen=k; prikazi(null); window.scrollTo({top:0}); };
+document.getElementById("pZv").onclick=function(){ for(var k=0;k<N-1;k++){ if(!st.i[k]){ st.p[k]=st.i[k]=Date.now(); spremi(); novoPrimljen=null; prikazi(k); return; } } };
+document.getElementById("pSve").onclick=function(){ for(var k=0;k<N-1;k++){ if(Math.random()<.85||k<3){ st.p[k]=st.i[k]=Date.now(); } } st.p[N-1]=Date.now(); spremi(); novoPrimljen=N-1; prikazi(null); };
+document.getElementById("pBoz").onclick=function(){ lazniDan=BOZIC; novoPrimljen=null; prikazi(null); };
+document.getElementById("pBr").onclick=function(){ st={p:{},i:{},fin:false}; spremi(); lazniDan=null; novoPrimljen=null; document.getElementById("repatica").classList.add("skriveno"); document.getElementById("likovi").classList.add("skriveno"); document.getElementById("snop").classList.add("skriveno"); prikazi(null); };
+}
+prikazi(null);
+})();
+</script>
+</body>
+</html>
