@@ -217,6 +217,22 @@ var d = new Date();
 return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
 }
 function brojIzvrsenih(){ return Object.keys(st.i).length; }
+// ---------- brojač (GoatCounter, samo brojke, bez osobnih podataka; ne broji u načinu pregleda) ----------
+var brojiRed = [];
+function broji(o){
+if(PREGLED) return;
+var g = window.goatcounter;
+if(g && g.count){ try{ g.count(o); }catch(e){} } else { brojiRed.push(o); }
+}
+if(!PREGLED){
+window.goatcounter = {no_onload:true};
+var gs = document.createElement("script");
+gs.async = true; gs.src = "https://gc.zgo.at/count.js";
+gs.setAttribute("data-goatcounter","https://siget.goatcounter.com/count");
+gs.onload = function(){ var q = brojiRed; brojiRed = []; for(var j=0;j<q.length;j++) broji(q[j]); };
+document.head.appendChild(gs);
+}
+function dvije(k){ return String(k+1).padStart(2,"0"); }
 // ---------- QR kod ----------
 var novoPrimljen = null, upozorenje = "";
 var kod = (params.get("d")||"").toUpperCase().trim();
@@ -225,7 +241,7 @@ var idx = -1;
 for(var k=0;k<N;k++){ if(DANI[k][1]===kod){ idx=k; break; } }
 if(idx<0){ upozorenje = "Ovaj kod nije prepoznat. Pokušaj ponovno skenirati QR kod na ulazu u crkvu."; }
 else if(!PREGLED && danas() < DANI[idx][0]){ upozorenje = "Ovaj zadatak još nije počeo. Vidimo se na zornici!"; }
-else { if(!st.p[idx]) { st.p[idx]=Date.now(); spremi(); } novoPrimljen = idx; }
+else { if(!st.p[idx]) { st.p[idx]=Date.now(); spremi(); } novoPrimljen = idx; broji({path:"zadatak-"+dvije(idx)+"-otvoren", title:"Otvoren zadatak "+(idx+1)+" ("+DANI[idx][3]+")", event:true}); }
 if(!PREGLED && history.replaceState){ history.replaceState(null,"",location.pathname); }
 }
 // ---------- crtanje neba ----------
@@ -354,6 +370,7 @@ document.addEventListener("click", function(e){
 var b = e.target.closest("button[data-dan]");
 if(!b) return;
 var k = Number(b.getAttribute("data-dan"));
+if(!st.i[k]) broji({path:"zadatak-"+dvije(k)+"-izvrsen", title:"Izvršen zadatak "+(k+1)+" ("+DANI[k][3]+")", event:true});
 st.i[k] = Date.now(); if(!st.p[k]) st.p[k]=st.i[k];
 var badnjak = (k===N-1) && !st.fin;
 if(badnjak) st.fin = true;
@@ -381,6 +398,7 @@ document.getElementById("pBoz").onclick=function(){ lazniDan=BOZIC; novoPrimljen
 document.getElementById("pBr").onclick=function(){ st={p:{},i:{},fin:false}; spremi(); lazniDan=null; novoPrimljen=null; document.getElementById("repatica").classList.add("skriveno"); document.getElementById("likovi").classList.add("skriveno"); document.getElementById("snop").classList.add("skriveno"); prikazi(null); };
 }
 prikazi(null);
+broji({path:"/zornice/", title:"Otvorena stranica"});
 })();
 </script>
 </body>
